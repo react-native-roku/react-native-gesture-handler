@@ -44,12 +44,17 @@
     "shared/",
     "scripts/",
     "ReanimatedSwipeable/",
+    "Swipeable.roku.d.ts",
     "jest-utils/",
     "ReanimatedDrawerLayout/",
     "README.md",
     "jestSetup.js",
     "RNGestureHandler.podspec",
-    "react-native.config.js"
+    "react-native.config.js",
+    "roku",
+    "!roku/**/*.test.mjs",
+    "!roku/**/testSupport.mjs",
+    "!roku/**/coverage.ts"
   ],
   "repository": {
     "type": "git",
@@ -104,7 +109,8 @@
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-roku": "0.88.4-rc.0"
   },
   "react-native-builder-bob": {
     "source": "src",
@@ -133,5 +139,17 @@
       }
     }
   },
-  "packageManager": "yarn@4.7.0"
+  "packageManager": "yarn@4.7.0",
+  "react-native-roku": {
+    "entry": "./roku/index.ts",
+    "subpaths": {
+      "Swipeable": "./roku/gestureHandlerSwipeable.ts",
+      "ReanimatedSwipeable": "./roku/gestureHandlerSwipeable.ts"
+    }
+  },
+  "peerDependenciesMeta": {
+    "react-native-roku": {
+      "optional": true
+    }
+  }
 }
